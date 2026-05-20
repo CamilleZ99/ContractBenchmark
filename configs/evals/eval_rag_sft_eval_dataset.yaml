@@ -1,0 +1,36 @@
+# RAG + SFT×4（sft_instruct）；测试集 data/processed/eval_dataset.jsonl（gold context，与旧版一致）。
+# 运行：python scripts/eval_pipeline.py --config configs/evals/eval_rag_sft_eval_dataset.yaml
+
+data:
+  test_path: "data/processed/eval_dataset.jsonl"
+
+output_dir: "experiments/reports/rag_sft"
+
+_rag_sys: &rag_sys >-
+  You are a legal document analyst. First, provide a direct final answer to the question (for yes/no questions, start with 'Yes.' or 'No.'). Then provide a concise explanation grounded in the given context only.
+
+experiments:
+  - name: "Qwen2.5-7B-SFT-RAG"
+    type: "rag"
+    base_model_path: "models/pretrained/Qwen2.5-7B-Instruct"
+    adapter_path: "models/adapters/sft_instruct/Qwen2.5-7B-Instruct"
+    rag_system_prompt: *rag_sys
+
+  - name: "Mistral-7B-SFT-RAG"
+    type: "rag"
+    base_model_path: "models/pretrained/Mistral-7B-Instruct-v0.3"
+    adapter_path: "models/adapters/sft_instruct/Mistral-7B-Instruct-v0.3"
+    rag_system_prompt: *rag_sys
+
+  - name: "Llama3-8B-SFT-RAG"
+    type: "rag"
+    base_model_path: "models/pretrained/Meta-Llama-3-8B-Instruct"
+    adapter_path: "models/adapters/sft_instruct/Meta-Llama3-8B-Instruct"
+    tokenizer_use_fast: false
+    rag_system_prompt: *rag_sys
+
+  - name: "Saul-7B-SFT-RAG"
+    type: "rag"
+    base_model_path: "models/pretrained/Saul-7B-Instruct-v1"
+    adapter_path: "models/adapters/sft_instruct/Saul-7B-Instruct-v1"
+    rag_system_prompt: *rag_sys

@@ -1,0 +1,32 @@
+# Base×4，无 RAG；测试集 data/processed/eval_dataset.jsonl。
+# 运行：python scripts/eval_pipeline.py --config configs/evals/eval_vanilla_base_eval_dataset.yaml
+
+data:
+  test_path: "data/processed/eval_dataset.jsonl"
+
+output_dir: "experiments/reports/vanilla_base"
+
+_legal_assistant_system: &legal_sys >-
+  You are a helpful legal assistant. Please answer the following legal question based on your knowledge.
+
+experiments:
+  - name: "Qwen2.5-7B-Base"
+    type: "base"
+    base_model_path: "models/pretrained/Qwen2.5-7B-Instruct"
+    system_prompt: *legal_sys
+
+  - name: "Mistral-7B-Base"
+    type: "base"
+    base_model_path: "models/pretrained/Mistral-7B-Instruct-v0.3"
+    system_prompt: *legal_sys
+
+  - name: "Llama3-8B-Base"
+    type: "base"
+    base_model_path: "models/pretrained/Meta-Llama-3-8B-Instruct"
+    system_prompt: *legal_sys
+    tokenizer_use_fast: false
+
+  - name: "Saul-7B-Base"
+    type: "base"
+    base_model_path: "models/pretrained/Saul-7B-Instruct-v1"
+    system_prompt: *legal_sys

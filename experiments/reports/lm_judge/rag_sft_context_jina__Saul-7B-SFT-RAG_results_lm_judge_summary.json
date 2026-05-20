@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "backend": "http",
+  "results_json": "/mnt/d/coding_project/contractbenchmark/experiments/reports/rag_sft_context_jina/Saul-7B-SFT-RAG_results.json",
+  "experiment_name": "Saul-7B-SFT-RAG",
+  "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+  "base_url": "https://api.deepinfra.com/v1/openai",
+  "num_evaluated": 229,
+  "errors": 0,
+  "means": {
+    "correctness": 4.0262,
+    "completeness": 3.8166,
+    "faithfulness": 4.0044,
+    "legal_soundness": 4.1878,
+    "hallucination_penalty": 0.8908,
+    "composite_score": 3.7855
+  },
+  "std": {
+    "correctness": 1.4507,
+    "completeness": 1.499,
+    "faithfulness": 1.3129,
+    "legal_soundness": 1.0779,
+    "hallucination_penalty": 1.3959
+  },
+  "per_sample_jsonl": "/mnt/d/coding_project/contractbenchmark/experiments/reports/lm_judge/rag_sft_context_jina__Saul-7B-SFT-RAG_results_lm_judge.jsonl"
+}

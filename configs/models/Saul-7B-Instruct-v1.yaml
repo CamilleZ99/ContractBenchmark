@@ -1,0 +1,14 @@
+model:
+  pretrained_model_name_or_path: "Equall/Saul-7B-Instruct-v1"
+  device_map: "auto"
+
+lora:
+  # Saul 基于 Mistral 架构，模块名称相同
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj

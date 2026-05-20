@@ -1,0 +1,35 @@
+# Jina RAG：Saul-7B 两条 → 单一 merged。
+# 运行：python scripts/lm_judge_eval.py --config configs/evals/lm_judge/model_Saul-7B_rag_jina.yaml
+
+backend: http
+
+local:
+  model_path: "models/adapters/sft_basic/Qwen2.5-7B-Instruct"
+  trust_remote_code: true
+  device_map: auto
+  dtype: bfloat16
+  load_in_4bit: false
+
+api:
+  provider: "deepinfra"
+  base_url: "https://api.deepinfra.com/v1/openai"
+  api_key: ""
+  model: "meta-llama/Llama-3.3-70B-Instruct-Turbo"
+  response_format: "json_schema"
+
+paths:
+  test_jsonl: "data/processed/eval_dataset.jsonl"
+  skip_missing_results: true
+  merge_into_existing: false
+  results_jsons:
+    - "experiments/reports/rag_base_context_jina/Saul-7B-Base_results.json"
+    - "experiments/reports/rag_sft_context_jina/Saul-7B-SFT-RAG_results.json"
+  output_dir: "experiments/reports/lm_judge"
+  merged_json: "experiments/reports/lm_judge/merged_Saul-7B_rag_jina_eval_dataset.json"
+
+options:
+  temperature: 0.0
+  max_tokens: 1100
+  limit_samples: null
+  delay_seconds: 0.35
+  request_timeout_seconds: 180

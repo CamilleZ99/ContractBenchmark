@@ -1,0 +1,17 @@
+# 检索 embedding / reranker 评测（与 torch / torchvision / transformers 版本相关）
+#
+# 1) CVE-2025-32434：transformers 新逻辑要求 torch>=2.6 才能用 torch.load 加载部分 .bin 权重。
+# 2) 若只升级 torch 未升级 torchvision，会出现：
+#    RuntimeError: operator torchvision::nms does not exist
+#    请始终从**同一** PyTorch wheel 源成对安装 torch + torchvision，例如 CUDA 12.4：
+#
+#   pip install -U torch torchvision --index-url https://download.pytorch.org/whl/cu124
+#
+# （CUDA 12.1 → cu121；CPU → https://download.pytorch.org/whl/cpu）
+
+sentence-transformers>=3.0.0
+transformers>=4.48.0
+torch>=2.6.0
+torchvision>=0.21.0
+pyyaml
+numpy

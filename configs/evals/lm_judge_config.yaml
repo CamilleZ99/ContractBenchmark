@@ -1,0 +1,61 @@
+# LLM-as-Judge：一次跑满 4 模型 × 5 实验 = 20 个 results_json → 单一 merged。
+# 运行：python scripts/lm_judge_eval.py --config configs/evals/lm_judge_config.yaml
+#
+# 按「每个模型 5 个实验」分开跑（推荐并行/断点续）：configs/evals/lm_judge/model_*.yaml
+#   model_Qwen2.5-7B.yaml, model_Mistral-7B.yaml, model_Llama3-8B.yaml, model_Saul-7B.yaml
+# 每个 merged 写入 experiments/reports/lm_judge/merged_<Model>_eval_dataset.json
+#
+# merged.experiments 的键为「父目录__stem」，避免同名 results 覆盖。
+# 鉴权：LM_JUDGE_API_KEY 或 DEEPINFRA_TOKEN
+
+backend: http
+
+local:
+  model_path: "models/adapters/sft_basic/Qwen2.5-7B-Instruct"
+  trust_remote_code: true
+  device_map: auto
+  dtype: bfloat16
+  load_in_4bit: false
+
+api:
+  provider: "deepinfra"
+  base_url: "https://api.deepinfra.com/v1/openai"
+  api_key: ""
+  model: "meta-llama/Llama-3.3-70B-Instruct-Turbo"
+  response_format: "json_schema"
+
+paths:
+  test_jsonl: "data/processed/eval_dataset.jsonl"
+  skip_missing_results: true
+  merge_into_existing: false
+  results_jsons:
+    - "experiments/reports/vanilla_base/Qwen2.5-7B-Base_results.json"
+    - "experiments/reports/vanilla_base/Mistral-7B-Base_results.json"
+    - "experiments/reports/vanilla_base/Llama3-8B-Base_results.json"
+    - "experiments/reports/vanilla_base/Saul-7B-Base_results.json"
+    - "experiments/reports/vanilla_sft/Qwen2.5-7B-SFT_results.json"
+    - "experiments/reports/vanilla_sft/Mistral-7B-SFT_results.json"
+    - "experiments/reports/vanilla_sft/Llama3-8B-SFT_results.json"
+    - "experiments/reports/vanilla_sft/Saul-7B-SFT_results.json"
+    - "experiments/reports/vanilla_sft_instruct/Qwen2.5-7B-SFT_results.json"
+    - "experiments/reports/vanilla_sft_instruct/Mistral-7B-SFT_results.json"
+    - "experiments/reports/vanilla_sft_instruct/Llama3-8B-SFT_results.json"
+    - "experiments/reports/vanilla_sft_instruct/Saul-7B-SFT_results.json"
+    - "experiments/reports/rag_base/Qwen2.5-7B-Base_results.json"
+    - "experiments/reports/rag_base/Mistral-7B-Base_results.json"
+    - "experiments/reports/rag_base/Llama3-8B-Base_results.json"
+    - "experiments/reports/rag_base/Saul-7B-Base_results.json"
+    - "experiments/reports/rag_sft/Qwen2.5-7B-SFT-RAG_results.json"
+    - "experiments/reports/rag_sft/Mistral-7B-SFT-RAG_results.json"
+    - "experiments/reports/rag_sft/Llama3-8B-SFT-RAG_results.json"
+    - "experiments/reports/rag_sft/Saul-7B-SFT-RAG_results.json"
+  output_dir: "experiments/reports/lm_judge"
+  merged_json: "experiments/reports/lm_judge/lm_judge_merged_eval_dataset.json"
+
+options:
+  # 评测用 Judge：temperature 0 合理（贪心/可复现）；加随机性会降低跨次可比性
+  temperature: 0.0
+  max_tokens: 1100
+  limit_samples: null
+  delay_seconds: 0.35
+  request_timeout_seconds: 180

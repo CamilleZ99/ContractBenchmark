@@ -1,0 +1,40 @@
+# LLM-as-Judge：仅 Qwen2.5-7B，在 5 类实验结果上各评一份（共 5 个 results_json → 同一 merged）。
+# 顺序：vanilla_base → vanilla_sft(basic) → vanilla_sft_instruct → rag_base → rag_sft
+# 运行：python scripts/lm_judge_eval.py --config configs/evals/lm_judge/model_Qwen2.5-7B.yaml
+
+backend: http
+
+local:
+  model_path: "models/adapters/sft_basic/Qwen2.5-7B-Instruct"
+  trust_remote_code: true
+  device_map: auto
+  dtype: bfloat16
+  load_in_4bit: false
+
+api:
+  provider: "deepinfra"
+  base_url: "https://api.deepinfra.com/v1/openai"
+  api_key: ""
+  model: "meta-llama/Llama-3.3-70B-Instruct-Turbo"
+  response_format: "json_schema"
+
+paths:
+  test_jsonl: "data/processed/eval_dataset.jsonl"
+  skip_missing_results: true
+  merge_into_existing: false
+  results_jsons:
+    - "experiments/reports/vanilla_base/Qwen2.5-7B-Base_results.json"
+    - "experiments/reports/vanilla_sft/Qwen2.5-7B-SFT_results.json"
+    - "experiments/reports/vanilla_sft_instruct/Qwen2.5-7B-SFT_results.json"
+    - "experiments/reports/rag_base/Qwen2.5-7B-Base_results.json"
+    - "experiments/reports/rag_sft/Qwen2.5-7B-SFT-RAG_results.json"
+  output_dir: "experiments/reports/lm_judge"
+  merged_json: "experiments/reports/lm_judge/merged_Qwen2.5-7B_eval_dataset.json"
+
+options:
+  # 打分时建议 0：可复现、分数稳定；若 API 强制 temperature>0 可试 0.01（一般不推荐为评测刻意加随机性）
+  temperature: 0.0
+  max_tokens: 1100
+  limit_samples: null
+  delay_seconds: 0.35
+  request_timeout_seconds: 180

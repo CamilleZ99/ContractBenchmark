@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "backend": "http",
+  "results_json": "/mnt/d/coding_project/contractbenchmark/experiments/reports/vanilla_base/Qwen2.5-7B-Base_results.json",
+  "experiment_name": "Qwen2.5-7B-Base",
+  "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+  "base_url": "https://api.deepinfra.com/v1/openai",
+  "num_evaluated": 229,
+  "errors": 0,
+  "means": {
+    "correctness": 1.6157,
+    "completeness": 1.3057,
+    "faithfulness": 1.1703,
+    "legal_soundness": 2.3362,
+    "hallucination_penalty": 3.5109,
+    "composite_score": 1.2544
+  },
+  "std": {
+    "correctness": 1.0764,
+    "completeness": 0.6965,
+    "faithfulness": 0.47,
+    "legal_soundness": 0.6037,
+    "hallucination_penalty": 0.7701
+  },
+  "per_sample_jsonl": "/mnt/d/coding_project/contractbenchmark/experiments/reports/lm_judge/vanilla_base__Qwen2.5-7B-Base_results_lm_judge.jsonl"
+}

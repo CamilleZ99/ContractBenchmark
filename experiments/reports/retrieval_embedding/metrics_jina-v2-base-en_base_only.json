@@ -1,0 +1,62 @@
+{
+  "model_key": "jina-v2-base-en",
+  "base_model_id": "jinaai/jina-embeddings-v2-base-en",
+  "encoding": "plain",
+  "num_unique_contexts": 1083,
+  "train_pairs": 0,
+  "eval_query_count": 229,
+  "seed": 42,
+  "quick": false,
+  "base_only": true,
+  "top_k_ranks": [
+    1,
+    3,
+    5,
+    10,
+    50
+  ],
+  "encode_batch_size_queries": 32,
+  "encode_batch_size_passages": 1,
+  "encode_device": "auto",
+  "metrics_base": {
+    "mrr": 0.6147331738489187,
+    "mean_rank": 5.960698689956332,
+    "median_rank": 2.0,
+    "num_queries": 229,
+    "hit_at_1": 0.4585152838427948,
+    "hit_at_3": 0.7030567685589519,
+    "hit_at_5": 0.8296943231441049,
+    "hit_at_10": 0.9213973799126638,
+    "hit_at_50": 0.9868995633187773
+  },
+  "split_mode": "explicit",
+  "corpus_jsonl": "/mnt/d/coding_project/contractbenchmark/data/processed/clauseqa_data_final.jsonl",
+  "train_jsonl": "/mnt/d/coding_project/contractbenchmark/data/processed/train_dataset.jsonl",
+  "eval_jsonl": "/mnt/d/coding_project/contractbenchmark/data/processed/eval_dataset.jsonl",
+  "num_train_rows": 0,
+  "num_eval_rows": 229,
+  "num_corpus_rows": 2290,
+  "evaluation_mode": "base_only",
+  "finetuned_path": null,
+  "note": "metrics_base=双塔全库 dense；metrics_base_rerank=双塔Top-10后CrossEncoder（若未--skip-reranker）",
+  "reranker": {
+    "model_id": "BAAI/bge-reranker-v2-m3",
+    "retrieve_top_k": 10,
+    "final_top_k": 3,
+    "predict_batch_size": 16
+  },
+  "metrics_base_rerank": {
+    "mrr": 0.7492046163443542,
+    "mean_rank": 86.62445414847161,
+    "median_rank": 1.0,
+    "num_queries": 229,
+    "gold_in_retrieve_top_k": 0.9213973799126638,
+    "retrieve_top_k": 10,
+    "final_top_k": 3,
+    "hit_at_1": 0.6200873362445415,
+    "hit_at_3": 0.8733624454148472,
+    "hit_at_5": 0.9082969432314411,
+    "hit_at_10": 0.9213973799126638,
+    "hit_at_50": 0.9213973799126638
+  }
+}

@@ -1,0 +1,56 @@
+# 实验 B：Jina RAG + 官方 Instruct 预训练 + 本仓库领域数据 sft_instruct（LoRA）。
+# 输出：experiments/reports/rag_sft_context_jina
+#
+# 运行：
+#   python scripts/eval_pipeline.py --config configs/evals/eval_rag_jina_sft_instruct.yaml
+
+data:
+  test_path: "data/processed/eval_dataset.jsonl"
+
+output_dir: "experiments/reports/rag_sft_context_jina"
+
+retrieval_defaults:
+  retrieval_implementation: context_jina
+  corpus_path: "data/processed/clauseqa_data_final.jsonl"
+  retrieval_jina_model: "jinaai/jina-embeddings-v2-base-en"
+  retrieval_encode_passages_on_cpu: false
+  retrieval_passage_max_chars: 12288
+  retrieval_encode_query_on_cpu: false
+  retrieval_encode_batch_size: 8
+
+_rag_sys: &rag_sys >-
+  You are a legal document analyst. First, provide a direct final answer to the question (for yes/no questions, start with 'Yes.' or 'No.'). Then provide a concise explanation grounded in the given context only.
+
+_rag_retrieve: &rag_retrieve
+  rag_context_source: retrieve
+  retrieval_top_k: 3
+
+experiments:
+  - name: "Qwen2.5-7B-SFT-RAG"
+    <<: *rag_retrieve
+    type: "rag"
+    base_model_path: "models/pretrained/Qwen2.5-7B-Instruct"
+    adapter_path: "models/adapters/sft_instruct/Qwen2.5-7B-Instruct"
+    rag_system_prompt: *rag_sys
+
+  - name: "Mistral-7B-SFT-RAG"
+    <<: *rag_retrieve
+    type: "rag"
+    base_model_path: "models/pretrained/Mistral-7B-Instruct-v0.3"
+    adapter_path: "models/adapters/sft_instruct/Mistral-7B-Instruct-v0.3"
+    rag_system_prompt: *rag_sys
+
+  - name: "Llama3-8B-SFT-RAG"
+    <<: *rag_retrieve
+    type: "rag"
+    base_model_path: "models/pretrained/Meta-Llama-3-8B-Instruct"
+    adapter_path: "models/adapters/sft_instruct/Meta-Llama3-8B-Instruct"
+    tokenizer_use_fast: false
+    rag_system_prompt: *rag_sys
+
+  - name: "Saul-7B-SFT-RAG"
+    <<: *rag_retrieve
+    type: "rag"
+    base_model_path: "models/pretrained/Saul-7B-Instruct-v1"
+    adapter_path: "models/adapters/sft_instruct/Saul-7B-Instruct-v1"
+    rag_system_prompt: *rag_sys

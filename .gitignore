@@ -1,0 +1,66 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Secrets & local env (use .env locally; never commit keys) ---
+.env
+.env.*
+!.env.example
+
+# --- Logs & debug ---
+*.log
+debug-*.log
+
+# --- Hugging Face / model caches ---
+.cache/
+huggingface/
+hf_cache/
+# Path from configs/base_config.yaml (local machine)
+D:/hf_cache/
+
+# --- Full base model weights (download via HF; see README) ---
+models/pretrained/
+
+# --- LoRA / PEFT weights (large; use Hugging Face Hub or Git LFS if needed) ---
+**/adapter_model.safetensors
+**/adapter_model.bin
+**/training_args.bin
+**/optimizer.pt
+**/scheduler.pt
+
+# --- Training checkpoints (duplicate of final adapter) ---
+models/adapters/**/checkpoint-*/
+
+# --- Retrieval fine-tuned embedding checkpoints (regenerate with scripts) ---
+experiments/reports/retrieval_embedding/finetuned_*/
+
+# --- Local experiment backups ---
+experiments/reports/backup_not_for_experiment/
+
+# --- Optional: uncomment to skip large per-run prediction bundles (keep summaries/*.md) ---
+# experiments/reports/**/*.json
+# experiments/reports/**/*.jsonl
+# !experiments/reports/**/*_summary.json
+# !experiments/reports/**/*.md
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+Thumbs.db
+Desktop.ini
+.DS_Store

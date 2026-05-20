@@ -1,0 +1,15 @@
+model:
+  # 使用官方的 3.1 版本
+  pretrained_model_name_or_path: "mistralai/Mistral-7B-Instruct-v0.3"
+  device_map: "auto"
+
+lora:
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+  # 如果显存允许且希望效果更好，可以考虑将 r 调至 32，alpha 调至 64

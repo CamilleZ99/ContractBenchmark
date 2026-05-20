@@ -1,0 +1,26 @@
+{
+  "status": "ok",
+  "backend": "http",
+  "results_json": "/mnt/d/coding_project/contractbenchmark/experiments/reports/rag_base_context_jina/Mistral-7B-Base_results.json",
+  "experiment_name": "Mistral-7B-Base",
+  "model": "meta-llama/Llama-3.3-70B-Instruct-Turbo",
+  "base_url": "https://api.deepinfra.com/v1/openai",
+  "num_evaluated": 229,
+  "errors": 0,
+  "means": {
+    "correctness": 4.1572,
+    "completeness": 4.2795,
+    "faithfulness": 4.3974,
+    "legal_soundness": 4.5153,
+    "hallucination_penalty": 0.3057,
+    "composite_score": 4.2545
+  },
+  "std": {
+    "correctness": 1.3929,
+    "completeness": 1.17,
+    "faithfulness": 0.9525,
+    "legal_soundness": 0.7757,
+    "hallucination_penalty": 0.7853
+  },
+  "per_sample_jsonl": "/mnt/d/coding_project/contractbenchmark/experiments/reports/lm_judge/rag_base_context_jina__Mistral-7B-Base_results_lm_judge.jsonl"
+}
