@@ -23,13 +23,13 @@ paths:
   skip_missing_results: true
   merge_into_existing: false
   results_jsons:
-    - "experiments/reports/vanilla_base/Qwen2.5-7B-Base_results.json"
-    - "experiments/reports/vanilla_sft/Qwen2.5-7B-SFT_results.json"
-    - "experiments/reports/vanilla_sft_instruct/Qwen2.5-7B-SFT_results.json"
-    - "experiments/reports/rag_base/Qwen2.5-7B-Base_results.json"
-    - "experiments/reports/rag_sft/Qwen2.5-7B-SFT-RAG_results.json"
-  output_dir: "experiments/reports/lm_judge"
-  merged_json: "experiments/reports/lm_judge/merged_Qwen2.5-7B_eval_dataset.json"
+    - "supplementary_materials/experiments/reports/vanilla_base/Qwen2.5-7B-Base_results.json"
+    - "supplementary_materials/experiments/reports/vanilla_sft/Qwen2.5-7B-SFT_results.json"
+    - "supplementary_materials/experiments/reports/vanilla_sft_instruct/Qwen2.5-7B-SFT_results.json"
+    - "supplementary_materials/experiments/reports/rag_base/Qwen2.5-7B-Base_results.json"
+    - "supplementary_materials/experiments/reports/rag_sft/Qwen2.5-7B-SFT-RAG_results.json"
+  output_dir: "supplementary_materials/experiments/reports/lm_judge"
+  merged_json: "supplementary_materials/experiments/reports/lm_judge/merged_Qwen2.5-7B_eval_dataset.json"
 
 options:
   # 打分时建议 0：可复现、分数稳定；若 API 强制 temperature>0 可试 0.01（一般不推荐为评测刻意加随机性）

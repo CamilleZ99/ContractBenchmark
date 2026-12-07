@@ -9,7 +9,7 @@ HTTP 模式且 API 未配置（base_url/api_key 皆空）时：校验条数、�
   python scripts/lm_judge_eval.py
   python scripts/lm_judge_eval.py --config configs/evals/lm_judge_config.yaml
   python scripts/lm_judge_eval.py --config configs/evals/lm_judge/model_Qwen2.5-7B.yaml  # 单模型 5 实验
-  python scripts/lm_judge_eval.py --results-json experiments/reports/A.json --results-json experiments/reports/B.json
+  python scripts/lm_judge_eval.py --results-json supplementary_materials/experiments/reports/A.json --results-json supplementary_materials/experiments/reports/B.json
   python scripts/lm_judge_eval.py --dry-run   # 只打印第一个结果文件的第一条 User prompt
   # paths.skip_missing_results: true 时缺失的 results_json 会跳过；paths.merge_into_existing 或
   # --merge-into-existing 会把本次 experiments 合并进已有 merged_json（分次跑同一输出文件）。
@@ -662,7 +662,7 @@ def main() -> None:
 
     paths = cfg.get("paths") or {}
     test_path = _abs(paths.get("test_jsonl", ""))
-    out_dir = _abs(paths.get("output_dir", "experiments/reports/lm_judge"))
+    out_dir = _abs(paths.get("output_dir", "supplementary_materials/experiments/reports/lm_judge"))
     merged_path = paths.get("merged_json")
     if merged_path:
         merged_path = _abs(merged_path)

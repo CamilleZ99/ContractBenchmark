@@ -4,7 +4,7 @@
 data:
   test_path: "data/processed/eval_dataset.jsonl"
 
-output_dir: "experiments/reports/vanilla_base"
+output_dir: "supplementary_materials/experiments/reports/vanilla_base"
 
 _legal_assistant_system: &legal_sys >-
   You are a helpful legal assistant. Please answer the following legal question based on your knowledge.

@@ -1,6 +1,6 @@
 """
-从 experiments/reports 下各子目录（排除 backup_not_for_experiment）读取 *_results*.json，
-汇总 ROUGE-L / BLEU / BERTScore-F1，写入 experiments/reports/metrics_model_experiment_table.md。
+从 supplementary_materials/experiments/reports 下各子目录（排除 backup_not_for_experiment）读取 *_results*.json，
+汇总 ROUGE-L / BLEU / BERTScore-F1，写入 supplementary_materials/experiments/reports/metrics_model_experiment_table.md。
 """
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ _PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if _PROJECT_ROOT not in sys.path:
     sys.path.insert(0, _PROJECT_ROOT)
 
-DEFAULT_REPORTS = os.path.join(_PROJECT_ROOT, "experiments", "reports")
+DEFAULT_REPORTS = os.path.join(_PROJECT_ROOT, "supplementary_materials", "experiments", "reports")
 DEFAULT_OUT = os.path.join(DEFAULT_REPORTS, "metrics_model_experiment_table.md")
 
 # 已知子目录 → 表头（按「新分类」：与目录名一一对应）
@@ -161,7 +161,7 @@ def _markdown_table(
     lines = [
         "# Metrics Matrix (Model × Experiment)",
         "",
-        "> 自动由 `utils/build_metrics_model_experiment_table.py` 从 `experiments/reports/` 汇总（已排除 `backup_not_for_experiment/`、`lm_judge/`）。",
+        "> 自动由 `utils/build_metrics_model_experiment_table.py` 从 `supplementary_materials/experiments/reports/` 汇总（已排除 `backup_not_for_experiment/`、`lm_judge/`）。",
         "> 单元格格式：`ROUGE-L / BLEU / BERTScore-F1`。",
         "> **vanilla_***：`eval_dataset.jsonl`（229 条）。**RAG + Base / RAG + SFT instruct** 当前由 `rag_base_context_jina/`、`rag_sft_context_jina/` 的结果汇总（与 `eval_pipeline` 写入的 `metrics` 一致；context 为检索注入，见各 `*_results.json` 的 `rag_context_source`）。`vanilla_sft` 用 `sft_basic`，`vanilla_sft_instruct` 与 `rag_sft` 用 `sft_instruct`。",
         "",

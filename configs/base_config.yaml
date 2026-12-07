@@ -1,7 +1,7 @@
 seed: 42
 
 env:
-  hf_home: "D:/hf_cache"
+  hf_home: ".cache/huggingface"
   hf_hub_enable_hf_transfer: true
 
 data:

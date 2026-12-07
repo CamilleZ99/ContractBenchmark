@@ -1,5 +1,5 @@
 # LLM-as-Judge：Jina RAG 两套评测（无领域 LoRA + sft_instruct），4 模型 × 2 = 8 个 results_json。
-# 与 lm_judge_config.yaml 相同的 backend / api / options；输出写入 experiments/reports/lm_judge。
+# 与 lm_judge_config.yaml 相同的 backend / api / options；输出写入 supplementary_materials/experiments/reports/lm_judge。
 # 鉴权：环境变量 LM_JUDGE_API_KEY 或 DEEPINFRA_TOKEN（勿把 key 写进仓库）。
 #
 # 运行：
@@ -26,16 +26,16 @@ paths:
   skip_missing_results: true
   merge_into_existing: false
   results_jsons:
-    - "experiments/reports/rag_base_context_jina/Qwen2.5-7B-Base_results.json"
-    - "experiments/reports/rag_base_context_jina/Mistral-7B-Base_results.json"
-    - "experiments/reports/rag_base_context_jina/Llama3-8B-Base_results.json"
-    - "experiments/reports/rag_base_context_jina/Saul-7B-Base_results.json"
-    - "experiments/reports/rag_sft_context_jina/Qwen2.5-7B-SFT-RAG_results.json"
-    - "experiments/reports/rag_sft_context_jina/Mistral-7B-SFT-RAG_results.json"
-    - "experiments/reports/rag_sft_context_jina/Llama3-8B-SFT-RAG_results.json"
-    - "experiments/reports/rag_sft_context_jina/Saul-7B-SFT-RAG_results.json"
-  output_dir: "experiments/reports/lm_judge"
-  merged_json: "experiments/reports/lm_judge/lm_judge_merged_rag_jina_eval_dataset.json"
+    - "supplementary_materials/experiments/reports/rag_base_context_jina/Qwen2.5-7B-Base_results.json"
+    - "supplementary_materials/experiments/reports/rag_base_context_jina/Mistral-7B-Base_results.json"
+    - "supplementary_materials/experiments/reports/rag_base_context_jina/Llama3-8B-Base_results.json"
+    - "supplementary_materials/experiments/reports/rag_base_context_jina/Saul-7B-Base_results.json"
+    - "supplementary_materials/experiments/reports/rag_sft_context_jina/Qwen2.5-7B-SFT-RAG_results.json"
+    - "supplementary_materials/experiments/reports/rag_sft_context_jina/Mistral-7B-SFT-RAG_results.json"
+    - "supplementary_materials/experiments/reports/rag_sft_context_jina/Llama3-8B-SFT-RAG_results.json"
+    - "supplementary_materials/experiments/reports/rag_sft_context_jina/Saul-7B-SFT-RAG_results.json"
+  output_dir: "supplementary_materials/experiments/reports/lm_judge"
+  merged_json: "supplementary_materials/experiments/reports/lm_judge/lm_judge_merged_rag_jina_eval_dataset.json"
 
 options:
   temperature: 0.0

@@ -14,7 +14,7 @@ corpus_jsonl: "data/processed/clauseqa_data_final.jsonl"
 train_jsonl: "data/processed/train_dataset.jsonl"
 eval_jsonl: "data/processed/eval_dataset.jsonl"
 
-output_dir: "experiments/reports/retrieval_embedding"
+output_dir: "supplementary_materials/experiments/reports/retrieval_embedding"
 train_ratio: 0.9
 seed: 42
 

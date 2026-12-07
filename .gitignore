@@ -44,16 +44,16 @@ models/pretrained/
 models/adapters/**/checkpoint-*/
 
 # --- Retrieval fine-tuned embedding checkpoints (regenerate with scripts) ---
-experiments/reports/retrieval_embedding/finetuned_*/
+supplementary_materials/experiments/reports/retrieval_embedding/finetuned_*/
 
 # --- Local experiment backups ---
-experiments/reports/backup_not_for_experiment/
+supplementary_materials/experiments/reports/backup_not_for_experiment/
 
 # --- Optional: uncomment to skip large per-run prediction bundles (keep summaries/*.md) ---
-# experiments/reports/**/*.json
-# experiments/reports/**/*.jsonl
-# !experiments/reports/**/*_summary.json
-# !experiments/reports/**/*.md
+# supplementary_materials/experiments/reports/**/*.json
+# supplementary_materials/experiments/reports/**/*.jsonl
+# !supplementary_materials/experiments/reports/**/*_summary.json
+# !supplementary_materials/experiments/reports/**/*.md
 
 # --- IDE / OS ---
 .idea/
@@ -64,3 +64,9 @@ experiments/reports/backup_not_for_experiment/
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Local-only files
+/_local_archive/
+/.agents/
+/.codex-zotero-fulltext/
+/models/adapters/

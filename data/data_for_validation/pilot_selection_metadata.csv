@@ -1,0 +1,16 @@
+﻿expert_item_id,setting,model,score_bucket,family,type,contract,section,question
+EA0027,SFT,Qwen2.5-7B,middle,NEC,"General, Definitions and Contract Administration",NEC4,16.2,Can the Project Manager give any reason for rejecting a proposal to change the Scope?
+EA0054,RAG,Mistral-7B,high,FIDIC,"General, Definitions and Contract Administration",FIDIC_red_book_2184,1.11,How does the contract regulate the reproduction of Employer’s documents?
+EA0056,RAG+SFT,Saul-7B,high,FIDIC,"Parties, Roles, Personnel and Subcontracting",FIDIC_red_book_2642,5.1,When is the Contractor exempt from obtaining the Engineer’s consent for a Subcontractor?
+EA0063,RAG,Qwen2.5-7B,low,FIDIC,Dispute Avoidance and Resolution,FIDIC_red_book_3906,21.7,Can the arbitral tribunal issue an interim enforcement order for a DAAB decision?
+EA0080,SFT,Saul-7B,high,FIDIC,"Quality, Testing, Defects and Materials",FIDIC_red_book_2789,7.5,What can the Engineer do if the Contractor's remedial proposal is inadequate?
+EA0081,RAG,Llama3-8B,high,NEC,"Risk, Liability, Insurance and Exceptional Events",NEC4,81.1,Is the Contractor responsible for damage to the works under normal conditions?
+EA0101,SFT,Llama3-8B,low,FIDIC,"Parties, Roles, Personnel and Subcontracting",FIDIC_red_book_2642,5.1,When is the Contractor exempt from obtaining the Engineer’s consent for a Subcontractor?
+EA0110,Base,Mistral-7B,middle,FIDIC,"Payment, Valuation and Final Account",FIDIC_red_book_3231,12.4,What happens if the cost of omitted work is already covered in substituted work?
+EA0132,Base,Qwen2.5-7B,middle,FIDIC,Dispute Avoidance and Resolution,FIDIC_red_book_3906,21.7,Can the arbitral tribunal issue an interim enforcement order for a DAAB decision?
+EA0133,SFT,Mistral-7B,middle,FIDIC,"General, Definitions and Contract Administration",FIDIC_red_book_2184,1.11,How does the contract regulate the reproduction of Employer’s documents?
+EA0138,Base,Llama3-8B,low,FIDIC,"Suspension, Termination and Post-Termination",FIDIC_red_book_3546,15.5,What happens to the Contractor’s Documents after termination for Employer’s Convenience?
+EA0139,Base,Mistral-7B,low,NEC,"Time, Programme, Progress and Taking Over",NEC4,31.3,What action may the Contractor take if the Project Manager fails to respond in time to a programme submission?
+EA0167,RAG,Qwen2.5-7B,middle,NEC,"Parties, Roles, Personnel and Subcontracting",NEC4,21.2,When must the Contractor submit its design for acceptance?
+EA0200,RAG+SFT,Saul-7B,high,FIDIC,"Changes, Claims and Compensation Events",FIDIC_red_book_3253,13.2,Is the Engineer obligated to accept a value engineering proposal?
+EA0209,RAG+SFT,Llama3-8B,low,FIDIC,"Quality, Testing, Defects and Materials",FIDIC_red_book_3092,11.1,What is the process after a defect notice is issued during the DNP?

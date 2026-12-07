@@ -50,7 +50,7 @@ for EXP in "${EXPERIMENTS[@]}"; do
         OUTPUT_BASE="$MODELS_DIR/adapters/$EXP"
 
         # 执行训练脚本 (严格保留你原始代码中的参数传递方式)
-        /home/hdec/anaconda3/envs/rag_final/bin/python "$SCRIPTS_DIR/train_instruct.py" \
+        "${PYTHON_BIN:-python}" "$SCRIPTS_DIR/train_instruct.py" \
             --base_cfg "$CONFIGS_DIR/base_config.yaml" \
             --model_cfg "$CONFIGS_DIR/models/$MODEL.yaml" \
             --exp_cfg "$CONFIGS_DIR/experiments/$EXP.yaml" \

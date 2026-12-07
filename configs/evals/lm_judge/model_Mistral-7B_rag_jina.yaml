@@ -22,10 +22,10 @@ paths:
   skip_missing_results: true
   merge_into_existing: false
   results_jsons:
-    - "experiments/reports/rag_base_context_jina/Mistral-7B-Base_results.json"
-    - "experiments/reports/rag_sft_context_jina/Mistral-7B-SFT-RAG_results.json"
-  output_dir: "experiments/reports/lm_judge"
-  merged_json: "experiments/reports/lm_judge/merged_Mistral-7B_rag_jina_eval_dataset.json"
+    - "supplementary_materials/experiments/reports/rag_base_context_jina/Mistral-7B-Base_results.json"
+    - "supplementary_materials/experiments/reports/rag_sft_context_jina/Mistral-7B-SFT-RAG_results.json"
+  output_dir: "supplementary_materials/experiments/reports/lm_judge"
+  merged_json: "supplementary_materials/experiments/reports/lm_judge/merged_Mistral-7B_rag_jina_eval_dataset.json"
 
 options:
   temperature: 0.0

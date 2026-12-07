@@ -57,6 +57,7 @@ def main() -> None:
     )
     results_path = os.path.join(
         _PROJECT_ROOT,
+        "supplementary_materials",
         "experiments",
         "reports",
         "rag_base_context_jina",
@@ -64,6 +65,7 @@ def main() -> None:
     )
     merged_path = os.path.join(
         _PROJECT_ROOT,
+        "supplementary_materials",
         "experiments",
         "reports",
         "lm_judge",
@@ -164,6 +166,7 @@ def main() -> None:
 
     md_path = os.path.join(
         _PROJECT_ROOT,
+        "supplementary_materials",
         "experiments",
         "reports",
         "lm_judge",

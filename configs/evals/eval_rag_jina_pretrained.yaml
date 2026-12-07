@@ -1,5 +1,5 @@
 # 实验 A：Jina RAG + 仅官方 Instruct 预训练（不加载本仓库 sft_instruct / 无领域 LoRA）。
-# 输出：experiments/reports/rag_base_context_jina
+# 输出：supplementary_materials/experiments/reports/rag_base_context_jina
 #
 # 运行：
 #   python scripts/eval_pipeline.py --config configs/evals/eval_rag_jina_pretrained.yaml
@@ -7,7 +7,7 @@
 data:
   test_path: "data/processed/eval_dataset.jsonl"
 
-output_dir: "experiments/reports/rag_base_context_jina"
+output_dir: "supplementary_materials/experiments/reports/rag_base_context_jina"
 
 retrieval_defaults:
   retrieval_implementation: context_jina

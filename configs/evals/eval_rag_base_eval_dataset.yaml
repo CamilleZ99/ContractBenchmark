@@ -4,7 +4,7 @@
 data:
   test_path: "data/processed/eval_dataset.jsonl"
 
-output_dir: "experiments/reports/rag_base"
+output_dir: "supplementary_materials/experiments/reports/rag_base"
 
 _rag_sys: &rag_sys >-
   You are a legal document analyst. First, provide a direct final answer to the question (for yes/no questions, start with 'Yes.' or 'No.'). Then provide a concise explanation grounded in the given context only.

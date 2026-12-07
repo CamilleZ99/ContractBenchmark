@@ -1,0 +1,2 @@
+window.ANNOTATION_SUBMIT_ENDPOINT = "";
+window.ANNOTATION_SUBMIT_MODE = "auto";

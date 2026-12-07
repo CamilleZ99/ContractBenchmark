@@ -1,100 +1,66 @@
 # ContractBenchmark
 
-Benchmark for contract clause question answering with LoRA fine-tuning, Jina dense-retrieval RAG, automatic metrics (ROUGE-L / BLEU / BERTScore-F1), and LLM-as-Judge. Four instruction-tuned backbones: **Llama3-8B**, **Mistral-7B**, **Qwen2.5-7B**, **Saul-7B**.
+A benchmark for contract-clause question answering using instruction-tuned language models, LoRA fine-tuning, retrieval-augmented generation (RAG), and automatic and LLM-based evaluation.
 
-## Repository layout
+## Repository contents
 
-```
-configs/              # Training and evaluation YAML
-data/processed/       # JSONL (question, context, answer)
-scripts/              # train_instruct, eval_pipeline, lm_judge_eval, retrieval benchmark
-utils/                # Retrievers, metric aggregation
-models/pretrained/    # Base checkpoints (paths in eval configs)
-models/adapters/      # LoRA adapters (sft_basic, sft_instruct)
-experiments/reports/  # Run outputs and summary tables
-```
+| Directory | Contents |
+| --- | --- |
+| `data/` | Benchmark dataset, train/evaluation splits, and expert-validation materials |
+| `supplementary_materials/` | Detailed experimental results and prompt templates |
+| `configs/` | Model, training, retrieval, and evaluation configurations |
+| `scripts/` | Training, evaluation, retrieval, and expert-sampling scripts |
+| `utils/` | Retrieval and data-processing utilities |
 
-## Experiments
+## Data
 
-| Setting | Config | Output |
-|---------|--------|--------|
-| Vanilla base | `configs/evals/eval_vanilla_base_eval_dataset.yaml` | `experiments/reports/vanilla_base/` |
-| Vanilla + SFT basic | `configs/evals/eval_vanilla_sft_basic_eval_dataset.yaml` | `experiments/reports/vanilla_sft/` |
-| Vanilla + SFT instruct | `configs/evals/eval_sft_instruct_eval_dataset.yaml` | `experiments/reports/vanilla_sft_instruct/` |
-| RAG + base | `configs/evals/eval_rag_jina_pretrained.yaml` | `experiments/reports/rag_base_context_jina/` |
-| RAG + SFT instruct | `configs/evals/eval_rag_jina_sft_instruct.yaml` | `experiments/reports/rag_sft_context_jina/` |
+- Full benchmark corpus: `data/processed/clauseqa_data_final.jsonl` (2,290 records).
+- Evaluation set: `data/processed/eval_dataset.jsonl` (229 records).
+- Training data and alternative splits: `data/processed/`.
+- Expert-validation sample and annotation materials: `data/data_for_validation/`.
 
-- **Test set:** `data/processed/eval_dataset.jsonl`
-- **RAG corpus / index:** `data/processed/clauseqa_data_final.jsonl`, retriever `utils/clauseqa_context_retriever_jina.py`, embedding `jinaai/jina-embeddings-v2-base-en`, default `retrieval_top_k: 3`
+Gold-context and Jina-retrieved-context runs are distinct experimental settings. Full third-party contract documents are not distributed in this working package. The redistribution terms for extracted contract text remain subject to the original source rights.
 
-SFT runs load `base_model_path` and optional `adapter_path` from each eval YAML (`models/adapters/sft_instruct/…` or `sft_basic/…`).
+## Supplementary material
 
-## Setup
+The [supplementary materials](supplementary_materials/) provide the detailed experimental outputs and the prompt templates used in this study.
 
-Python 3.10+ and an NVIDIA GPU are recommended.
+- [Experimental reports](supplementary_materials/experiments/reports/): model predictions, automatic evaluation metrics, LLM-as-Judge scores, and retrieval results.
+- [Prompt templates](supplementary_materials/prompt_templates/): training, inference, and LLM-as-Judge prompts.
+
+## Reproduce the experiments
+
+Python 3.10+ and an NVIDIA GPU are recommended. Install dependencies:
 
 ```bash
 pip install torch transformers peft bitsandbytes accelerate datasets trl
 pip install tqdm pyyaml rouge-score sacrebleu bert-score sentence-transformers
 ```
 
-For the retrieval embedding benchmark, see `scripts/requirements_embedding_eval.txt`.
+Obtain the base models separately under their respective licenses. Configure their local paths in `configs/models/` and `configs/evals/`. Train adapters as required; model weights are not included.
 
-## Usage
-
-Run commands from the repository root.
-
-### Train LoRA
+Run commands from the repository root:
 
 ```bash
-python scripts/train_instruct.py \
-  --base_cfg configs/base_config.yaml \
-  --model_cfg configs/models/Meta-Llama3-8B-Instruct.yaml \
-  --exp_cfg configs/experiments/sft_instruct.yaml \
-  --output_dir models/adapters/sft_instruct
+python scripts/train_instruct.py --base_cfg configs/base_config.yaml --model_cfg configs/models/Meta-Llama3-8B-Instruct.yaml --exp_cfg configs/experiments/sft_instruct.yaml --output_dir models/adapters/sft_instruct
 ```
 
-Use `configs/experiments/sft_basic.yaml` and `models/adapters/sft_basic` for the basic SFT track. Switch `configs/models/*.yaml` for other backbones.
-
-### Generate answers and metrics
+| Setting | Evaluation configuration |
+| --- | --- |
+| Vanilla | `configs/evals/eval_vanilla_base_eval_dataset.yaml` |
+| SFT (basic) | `configs/evals/eval_vanilla_sft_basic_eval_dataset.yaml` |
+| SFT (instruct) | `configs/evals/eval_sft_instruct_eval_dataset.yaml` |
+| RAG | `configs/evals/eval_rag_jina_pretrained.yaml` |
+| RAG + SFT (instruct) | `configs/evals/eval_rag_jina_sft_instruct.yaml` |
 
 ```bash
-python scripts/eval_pipeline.py --config configs/evals/eval_vanilla_base_eval_dataset.yaml
-python scripts/eval_pipeline.py --config configs/evals/eval_sft_instruct_eval_dataset.yaml
 python scripts/eval_pipeline.py --config configs/evals/eval_rag_jina_pretrained.yaml
-python scripts/eval_pipeline.py --config configs/evals/eval_rag_jina_sft_instruct.yaml
 ```
 
-`eval_pipeline.py` skips experiments whose `*_results.json` already exists; delete a file to re-run.
-
-### LLM-as-Judge
-
-Configure `configs/evals/lm_judge_config.yaml` (or per-model files under `configs/evals/lm_judge/`). Set `LM_JUDGE_API_KEY` or `DEEPINFRA_TOKEN`.
+For LLM-as-Judge, set `LM_JUDGE_API_KEY` or `DEEPINFRA_TOKEN`, and use the per-run Judge configuration under `configs/evals/lm_judge/`. Never commit credentials.
 
 ```bash
-python scripts/lm_judge_eval.py --config configs/evals/lm_judge_config.yaml
+python scripts/lm_judge_eval.py --config configs/evals/lm_judge_rag_jina_eval_dataset.yaml
 ```
 
-### Aggregate metric tables
-
-```bash
-python utils/build_metrics_model_experiment_table.py
-```
-
-Writes `experiments/reports/metrics_model_experiment_table.md`. Judge summaries: `experiments/reports/lm_judge/LM_JUDGE_SUMMARY_TABLES.md`.
-
-### Retrieval embedding comparison (optional)
-
-```bash
-python scripts/run_retrieval_embedding_experiment.py \
-  --config configs/evals/retrieval_embedding_experiment.yaml \
-  --model jina-v2-base-en
-```
-
-## Outputs
-
-| File | Description |
-|------|-------------|
-| `*_results.json` | Predictions, references, ROUGE-L / BLEU / BERTScore-F1 |
-| `*_lm_judge_summary.json` | LLM-as-Judge dimension means |
-| `metrics_model_experiment_table.md` | Model × experiment metric matrix |
+For retrieval experiments, install `scripts/requirements_embedding_eval.txt` and run `scripts/run_retrieval_embedding_experiment.py` with `configs/evals/retrieval_embedding_experiment.yaml`.

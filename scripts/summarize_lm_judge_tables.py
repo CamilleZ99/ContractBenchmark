@@ -1,5 +1,5 @@
 """
-从 experiments/reports/lm_judge 下的 merged_*_eval_dataset.json（及兜底 summary/jsonl）
+从 supplementary_materials/experiments/reports/lm_judge 下的 merged_*_eval_dataset.json（及兜底 summary/jsonl）
 汇总 LLM-as-Judge 各实验类型的均值，写入单一 Markdown 表格文件。
 
 运行（项目根）:
@@ -13,7 +13,7 @@ import statistics
 from typing import Any, Dict, List, Optional, Tuple
 
 _PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-_LM_JUDGE = os.path.join(_PROJECT_ROOT, "experiments", "reports", "lm_judge")
+_LM_JUDGE = os.path.join(_PROJECT_ROOT, "supplementary_materials", "experiments", "reports", "lm_judge")
 _OUT = os.path.join(_LM_JUDGE, "LM_JUDGE_SUMMARY_TABLES.md")
 
 DIMS = (

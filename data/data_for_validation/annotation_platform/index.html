@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contract QA Expert Annotation</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Annotation items">
+        <div class="brand-row">
+          <div>
+            <h1>Expert Annotation</h1>
+            <p id="dataStatus">Loading dataset</p>
+          </div>
+          <button class="icon-button" id="themeToggle" type="button" title="Toggle theme" aria-label="Toggle theme">
+            <span>T</span>
+          </button>
+        </div>
+
+        <div class="progress-panel">
+          <div class="progress-head">
+            <span id="progressText">0 / 0 complete</span>
+            <span id="currentItemText">-</span>
+          </div>
+          <div class="progress-track" aria-label="Completion progress">
+            <div id="progressBar" class="progress-bar"></div>
+          </div>
+        </div>
+
+        <div class="filters" aria-label="Filters">
+          <label>
+            <span>Search</span>
+            <input id="searchInput" type="search" placeholder="Question, contract, section" />
+          </label>
+          <label>
+            <span>Contract Form</span>
+            <select id="familyFilter">
+              <option value="">All</option>
+            </select>
+          </label>
+          <label>
+            <span>Contractual Terms and Processes</span>
+            <select id="typeFilter">
+              <option value="">All</option>
+            </select>
+          </label>
+          <label>
+            <span>Status</span>
+            <select id="statusFilter">
+              <option value="">All</option>
+              <option value="complete">Complete</option>
+              <option value="incomplete">Incomplete</option>
+              <option value="flagged">Flagged</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="item-list-head">
+          <span id="visibleCount">0 items</span>
+          <button id="clearFilters" class="text-button" type="button">Clear</button>
+        </div>
+        <div id="itemList" class="item-list" aria-label="Filtered annotation items"></div>
+      </aside>
+
+      <section class="workspace" aria-label="Selected annotation item">
+        <header class="topbar">
+          <div class="topbar-title">
+            <span id="itemBadge" class="item-badge">-</span>
+            <h2 id="questionTitle">Select an item</h2>
+          </div>
+          <div class="topbar-actions">
+            <button id="prevButton" class="secondary-button" type="button">Prev</button>
+            <button id="nextButton" class="primary-button" type="button">Next</button>
+            <button id="submitButton" class="secondary-button" type="button">Submit</button>
+          </div>
+        </header>
+
+        <div class="content-grid">
+          <article class="case-card">
+            <div class="meta-row" id="metaRow"></div>
+
+            <section class="text-section">
+              <h3>Question</h3>
+              <p id="questionText"></p>
+            </section>
+
+            <section class="text-section context-section">
+              <h3>Context</h3>
+              <div id="contextText" class="long-text"></div>
+            </section>
+
+            <div class="answer-grid">
+              <section class="text-section answer-block reference-answer">
+                <h3>Reference Answer (Produced by Human Analysis)</h3>
+                <div id="referenceAnswerText" class="long-text"></div>
+              </section>
+              <section class="text-section answer-block candidate-answer">
+                <h3>Candidate Answer (Produced by a Trained LLM Model)</h3>
+                <div id="candidateAnswerText" class="long-text"></div>
+              </section>
+            </div>
+          </article>
+
+          <aside class="score-panel" aria-label="Expert scoring">
+            <div class="panel-head">
+              <div class="score-title-row">
+                <h3>Scores</h3>
+                <div class="info-popover" tabindex="0" aria-label="Rubric descriptors">
+                  <span class="info-icon">i</span>
+                  <div class="rubric-popover" role="tooltip">
+                    <dl>
+                      <dt>Correctness</dt>
+                      <dd>Did it reach the right conclusion?</dd>
+                      <dt>Completeness</dt>
+                      <dd>Did it cover the important supporting points?</dd>
+                      <dt>Faithfulness</dt>
+                      <dd>Is the answer tied to the contract?</dd>
+                      <dt>Contractual Soundness</dt>
+                      <dd>Is the final answer professionally defensible and appropriately qualified?</dd>
+                      <dt>Factuality</dt>
+                      <dd>Did it avoid inventing contract details?</dd>
+                    </dl>
+                    <p>Faithfulness assesses overall grounding. Factuality focuses on hallucinated contractual details; a broadly grounded answer can still lose factuality for isolated fabricated claims.</p>
+                  </div>
+                </div>
+              </div>
+              <label class="flag-control">
+                <input id="flagCheckbox" type="checkbox" />
+                <span>Flag</span>
+              </label>
+            </div>
+
+            <div id="scoreControls" class="score-controls"></div>
+
+            <label class="notes-field">
+              <span>Notes</span>
+              <textarea id="notesInput" rows="5" placeholder="Optional"></textarea>
+            </label>
+
+            <div class="panel-actions">
+              <button id="resetItemButton" class="danger-button" type="button">Reset Item</button>
+              <button id="downloadBackupButton" class="secondary-button" type="button">Backup</button>
+              <label class="file-button">
+                Import
+                <input id="importFileInput" type="file" accept=".json,.csv" />
+              </label>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="submitModal" class="modal-overlay" aria-hidden="true">
+      <section class="submit-modal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle">
+        <div id="submitConfirmStep" class="modal-step">
+          <h2 id="submitModalTitle">Confirm Submission</h2>
+          <p>Please confirm that you have completed all annotations and are ready to submit.</p>
+          <div class="modal-actions">
+            <button id="submitCancelButton" class="secondary-button" type="button">Cancel</button>
+            <button id="submitConfirmButton" class="primary-button" type="button">Confirm</button>
+          </div>
+        </div>
+        <div id="submitNameStep" class="modal-step hidden">
+          <h2>Annotator Name</h2>
+          <label class="modal-field">
+            <span>Name</span>
+            <input id="submitNameInput" type="text" autocomplete="name" />
+          </label>
+          <p class="privacy-note">Only used by the research team to distinguish submitted annotations. Annotator names and all related information will remain confidential and anonymized in research outputs.</p>
+          <div class="modal-actions">
+            <button id="submitBackButton" class="secondary-button" type="button">Back</button>
+            <button id="submitFinalButton" class="primary-button" type="button">Submit</button>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script src="./config.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
